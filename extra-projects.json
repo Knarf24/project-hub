@@ -22,7 +22,7 @@
       "title": "EtenMall",
       "description": "An e-commerce platform for businesses in Zimbabwe: each business gets its own online storefront, and merchants manage products, variants, branch stock and orders from a dashboard. In development; online payments are not live yet.",
       "demo": "https://app.etenmall.com/demo",
-      "comingSoon": true,
+      "comingSoon": false,
       "code": "",
       "categories": [
         "Web Apps"
