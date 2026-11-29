@@ -7,12 +7,34 @@
       "demo": "https://example.com",
       "code": "",
       "platform": "Lovable",
-      "categories": ["Web Apps"],
-      "topics": ["react"],
+      "categories": [
+        "Web Apps"
+      ],
+      "topics": [
+        "react"
+      ],
       "image": "",
       "added": "2026-11-25",
       "featured": false,
       "hidden": true
+    },
+    {
+      "title": "EtenMall",
+      "description": "An e-commerce platform for businesses in Zimbabwe: each business gets its own online storefront, and merchants manage products, variants, branch stock and orders from a dashboard. In development; online payments are not live yet.",
+      "demo": "https://app.etenmall.com/demo",
+      "comingSoon": true,
+      "code": "",
+      "categories": [
+        "Web Apps"
+      ],
+      "topics": [
+        "nextjs",
+        "supabase",
+        "e-commerce"
+      ],
+      "image": "images/etenmall.webp",
+      "added": "2026-11-29",
+      "featured": false
     }
   ]
 }

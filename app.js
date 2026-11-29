@@ -59,7 +59,8 @@
     return (list || []).filter(x => x && x.title && !x.hidden).map(x => ({
       name: x.title, title: x.title,
       description: x.description || "No description yet.",
-      demo: safeUrl(x.demo), code: safeUrl(x.code),
+      // comingSoon: the demo exists but isn't public yet — shown, never linked.
+      demo: x.comingSoon ? "" : safeUrl(x.demo), code: safeUrl(x.code), comingSoon: !!x.comingSoon,
       image: x.image || "", topics: x.topics || [], language: x.language || null, stars: 0,
       featured: !!x.featured, pushed: x.added || null, created: x.added || null,
       platform: x.platform || "",
@@ -109,19 +110,19 @@
   }
 
   function card(p) {
-    const link = p.demo || p.code || "#";
+    const link = p.demo || p.code || "";
     const ago = p.pushed ? new Date(p.pushed).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : "";
     return `<article class="card">
-      <a class="thumb" href="${esc(link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-        ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb-fallback',textContent:this.dataset.t}))" data-t="${esc(p.title)}">` : `<span class="thumb-fallback">${esc(p.title)}</span>`}${p.featured ? '<span class="badge">Featured</span>' : ""}${p.platform ? `<span class="badge platform">Built on ${esc(p.platform)}</span>` : ""}
-      </a>
+      ${link ? `<a class="thumb" href="${esc(link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">` : `<div class="thumb" aria-hidden="true">`}
+        ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb-fallback',textContent:this.dataset.t}))" data-t="${esc(p.title)}">` : `<span class="thumb-fallback">${esc(p.title)}</span>`}${p.featured ? '<span class="badge">Featured</span>' : ""}${p.platform ? `<span class="badge platform">Built on ${esc(p.platform)}</span>` : ""}${p.comingSoon ? '<span class="badge">Coming soon</span>' : ""}
+      ${link ? "</a>" : "</div>"}
       <div class="card-body">
-        <h2><a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.title)}</a></h2>
+        <h2>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h2>
         <p class="desc">${esc(p.description)}</p>
         <div class="tags">${p.categories.map(c => `<span class="tag">${esc(c)}</span>`).join("")}${p.topics.slice(0, 3).map(t => `<span class="tag">#${esc(t)}</span>`).join("")}</div>
         <div class="meta">${p.language ? `<span><span class="dot" style="background:${LANG_COLORS[p.language] || "#999"}"></span>${esc(p.language)}</span>` : ""}${p.stars ? `<span>★ ${p.stars}</span>` : ""}${ago ? `<span>Updated ${esc(ago)}</span>` : ""}</div>
         <div class="actions">
-          ${p.demo ? `<a class="btn primary" href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo ↗</a>` : `<span class="btn disabled" title="Add a website URL to this repo on GitHub to show a demo link">No demo yet</span>`}
+          ${p.demo ? `<a class="btn primary" href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo ↗</a>` : p.comingSoon ? `<span class="btn disabled" aria-disabled="true">Demo coming soon</span>` : `<span class="btn disabled" title="Add a website URL to this repo on GitHub to show a demo link">No demo yet</span>`}
           ${p.code ? `<a class="btn ghost" href="${esc(p.code)}" target="_blank" rel="noopener">Code</a>` : ""}
         </div>
       </div>

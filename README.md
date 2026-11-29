@@ -18,7 +18,7 @@ A public directory of every project on GitHub (user `Knarf24`), shown as cards w
 Forks, archived repos and the profile README repo are hidden automatically. Site title, tagline, portfolio link and per-project overrides live in `config.js`.
 
 ## Projects built on other platforms (Lovable, Bolt, Replit, Vercel…)
-Add a block to `extra-projects.json` with at least `title` and `demo`. Optional: `description`, `platform` (shows a "Built on …" badge), `code`, `categories`, `topics`, `image`, `added` (date), `featured`. Set `"hidden": true` to keep a draft off the site.
+Add a block to `extra-projects.json` with at least `title` and `demo`. Optional: `description`, `platform` (shows a "Built on …" badge), `code`, `categories`, `topics`, `image`, `added` (date), `featured`. Set `"hidden": true` to keep a draft off the site. Set `"comingSoon": true` to show the card with a disabled "Demo coming soon" button (and no links) until the demo is public; then set it to `false` and the **Live demo** button links to `demo`.
 
 ## Linking from the portfolio
 Add a link to the published URL (e.g. `https://knarf24.github.io/<repo-name>/`), or a "See all projects →" button.
