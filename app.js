@@ -63,7 +63,8 @@
       demo: x.comingSoon ? "" : safeUrl(x.demo), code: safeUrl(x.code), comingSoon: !!x.comingSoon,
       image: x.image || "", topics: x.topics || [], language: x.language || null, stars: 0,
       featured: !!x.featured, pushed: x.added || null, created: x.added || null,
-      platform: x.platform || "",
+      platform: x.platform || "", event: x.event || "", team: x.team || "",
+      photos: (x.photos || []).filter(ph => ph && ph.src && !/^(javascript|data):/i.test(ph.src)),
       categories: x.categories && x.categories.length ? x.categories : ["Other"],
     }));
   }
@@ -114,19 +115,29 @@
     const ago = p.pushed ? new Date(p.pushed).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : "";
     return `<article class="card">
       ${link ? `<a class="thumb" href="${esc(link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">` : `<div class="thumb" aria-hidden="true">`}
-        ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb-fallback',textContent:this.dataset.t}))" data-t="${esc(p.title)}">` : `<span class="thumb-fallback">${esc(p.title)}</span>`}${p.featured ? '<span class="badge">Featured</span>' : ""}${p.platform ? `<span class="badge platform">Built on ${esc(p.platform)}</span>` : ""}${p.comingSoon ? '<span class="badge">Coming soon</span>' : ""}
+        ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb-fallback',textContent:this.dataset.t}))" data-t="${esc(p.title)}">` : `<span class="thumb-fallback">${esc(p.title)}</span>`}${p.featured ? '<span class="badge">Featured</span>' : ""}${p.platform ? `<span class="badge platform">Built on ${esc(p.platform)}</span>` : ""}${p.comingSoon ? '<span class="badge">Coming soon</span>' : ""}${p.event ? `<span class="badge event">${esc(p.event)}</span>` : ""}
       ${link ? "</a>" : "</div>"}
       <div class="card-body">
         <h2>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h2>
         <p class="desc">${esc(p.description)}</p>
+        ${p.team ? `<p class="team">${esc(p.team)}</p>` : ""}
         <div class="tags">${p.categories.map(c => `<span class="tag">${esc(c)}</span>`).join("")}${p.topics.slice(0, 3).map(t => `<span class="tag">#${esc(t)}</span>`).join("")}</div>
         <div class="meta">${p.language ? `<span><span class="dot" style="background:${LANG_COLORS[p.language] || "#999"}"></span>${esc(p.language)}</span>` : ""}${p.stars ? `<span>★ ${p.stars}</span>` : ""}${ago ? `<span>Updated ${esc(ago)}</span>` : ""}</div>
         <div class="actions">
           ${p.demo ? `<a class="btn primary" href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo ↗</a>` : p.comingSoon ? `<span class="btn disabled" aria-disabled="true">Demo coming soon</span>` : `<span class="btn disabled" title="Add a website URL to this repo on GitHub to show a demo link">No demo yet</span>`}
           ${p.code ? `<a class="btn ghost" href="${esc(p.code)}" target="_blank" rel="noopener">Code</a>` : ""}
+          ${p.photos && p.photos.length ? `<button type="button" class="btn ghost" data-photos="${esc(p.title)}">Photos (${p.photos.length})</button>` : ""}
         </div>
       </div>
     </article>`;
+  }
+
+  function openGallery(title) {
+    const p = state.projects.find(x => x.title === title);
+    if (!p || !p.photos.length) return;
+    $("gallery-title").textContent = `${p.title}${p.event ? " · " + p.event : ""}`;
+    $("gallery-grid").innerHTML = p.photos.map(ph => `<figure><img src="${esc(ph.src)}" alt="${esc(ph.caption || "")}" loading="lazy">${ph.caption ? `<figcaption>${esc(ph.caption)}</figcaption>` : ""}</figure>`).join("");
+    $("gallery").showModal();
   }
 
   function render() {
@@ -152,6 +163,9 @@
     $("search").addEventListener("input", e => { state.query = e.target.value; render(); });
     $("demo-only").addEventListener("change", e => { state.demoOnly = e.target.checked; render(); });
     $("sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+    $("grid").addEventListener("click", e => { const b = e.target.closest("[data-photos]"); if (b) openGallery(b.dataset.photos); });
+    $("gallery-close").addEventListener("click", () => $("gallery").close());
+    $("gallery").addEventListener("click", e => { if (e.target === $("gallery")) $("gallery").close(); });
   }
 
   setup();

@@ -43,6 +43,11 @@
     <p id="empty" class="empty" hidden>No projects match that search.</p>
   </main>
 
+  <dialog id="gallery" class="gallery" aria-labelledby="gallery-title">
+    <div class="gallery-head"><h2 id="gallery-title">Photos</h2><button type="button" id="gallery-close" class="gallery-close" aria-label="Close photos">✕</button></div>
+    <div id="gallery-grid" class="gallery-grid"></div>
+  </dialog>
+
   <footer class="footer">
     <p>This list updates itself from <a id="footer-gh" href="#" target="_blank" rel="noopener">GitHub</a>. <span id="updated"></span></p>
   </footer>
