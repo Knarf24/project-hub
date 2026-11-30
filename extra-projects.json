@@ -39,10 +39,10 @@
     {
       "title": "LifeMap AI",
       "description": "Team hackathon project from codeLinc 11 (Lincoln Financial, Greensboro NC, October 2026). LifeMap AI helps people understand their potential life insurance needs through a simple conversation: AI mini-lessons on the basics, a guided profile, a needs calculator, and a simulator for life events like a new child, a home or a marriage.",
-      "team": "Built by a team at codeLinc 11 (October 3 to 4, 2026). My role: backend developer, connecting the backend to the frontend and integrating the AI.",
+      "team": "Built by a team at codeLinc 11 (October 3 to 4, 2026). My role: backend developer, connecting the backend to the frontend and integrating the AI. This copy runs on Google Gemini.",
       "event": "Hackathon · codeLinc 11",
-      "demo": "https://arnavshergill.github.io/CodeLinc-11-2026-Project/",
-      "code": "https://github.com/ArnavShergill/CodeLinc-11-2026-Project",
+      "demo": "https://lifemap-planner.vercel.app",
+      "code": "https://github.com/Knarf24/lifemap-ai",
       "categories": [
         "AI & ML",
         "Web Apps"
@@ -50,7 +50,7 @@
       "topics": [
         "hackathon",
         "python",
-        "ai",
+        "gemini",
         "fintech"
       ],
       "image": "images/lifemap-ai.webp",
