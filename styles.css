@@ -63,3 +63,15 @@ select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px soli
 @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .hero-inner { margin-top: 20px; } }
 .thumb-fallback { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:16px; font-weight:800; font-size:1.3rem; color:#fff; background: var(--hero); }
 .badge.platform { left:auto; right:10px; background: rgba(255,255,255,.92); color:#141826; }
+.badge.event { top:auto; bottom:10px; background:#0f766e; color:#fff; }
+.team { margin:0; font-size:.82rem; color:var(--text); font-weight:500; }
+button.btn { font: inherit; font-weight: 600; font-size: .9rem; background: transparent; color: inherit; cursor: pointer; }
+.gallery { width: min(1000px, calc(100vw - 32px)); max-height: calc(100vh - 48px); border: 1px solid var(--border); border-radius: 16px; padding: 0; background: var(--surface); color: var(--text); }
+.gallery::backdrop { background: rgba(10,12,20,.7); }
+.gallery-head { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 18px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--surface); }
+.gallery-head h2 { margin:0; font-size:1.05rem; }
+.gallery-close { border:1px solid var(--border); background:var(--chip); color:var(--text); border-radius:8px; width:36px; height:36px; font-size:1rem; cursor:pointer; }
+.gallery-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:14px; padding:18px; }
+.gallery-grid figure { margin:0; }
+.gallery-grid img { width:100%; border-radius:10px; display:block; }
+.gallery-grid figcaption { font-size:.82rem; color:var(--muted); margin-top:6px; }

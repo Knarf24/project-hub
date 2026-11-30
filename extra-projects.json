@@ -35,6 +35,45 @@
       "image": "images/etenmall.webp",
       "added": "2026-11-29",
       "featured": false
+    },
+    {
+      "title": "LifeMap AI",
+      "description": "Team hackathon project from codeLinc 11 (Lincoln Financial, Greensboro NC, October 2026). LifeMap AI helps people understand their potential life insurance needs through a simple conversation: AI mini-lessons on the basics, a guided profile, a needs calculator, and a simulator for life events like a new child, a home or a marriage.",
+      "team": "Built by a team at codeLinc 11 (October 3 to 4, 2026). Code lives in a teammate's repository.",
+      "event": "Hackathon · codeLinc 11",
+      "demo": "https://arnavshergill.github.io/CodeLinc-11-2026-Project/",
+      "code": "https://github.com/ArnavShergill/CodeLinc-11-2026-Project",
+      "categories": [
+        "AI & ML",
+        "Web Apps"
+      ],
+      "topics": [
+        "hackathon",
+        "python",
+        "ai",
+        "fintech"
+      ],
+      "image": "images/lifemap-ai.webp",
+      "photos": [
+        {
+          "src": "images/codelinc/team-1.webp",
+          "caption": "Our team at work with a codeLinc coach"
+        },
+        {
+          "src": "images/codelinc/team-2.webp",
+          "caption": "Our team table during the build"
+        },
+        {
+          "src": "images/codelinc/audience.webp",
+          "caption": "Opening session, codeLinc 11"
+        },
+        {
+          "src": "images/codelinc/opening.webp",
+          "caption": "Opening remarks from Lincoln Financial"
+        }
+      ],
+      "added": "2026-10-04",
+      "featured": false
     }
   ]
 }
