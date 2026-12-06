@@ -6,6 +6,31 @@ window.SHOWCASE_CONFIG = {
   tagline: "Everything I've built, in one place. Click any card to try the live demo.",
   portfolioUrl: "https://frank-ncube-portfolio.vercel.app",
 
+  // Repos that have a case-study page on the portfolio, keyed by repo name.
+  // Each card for one of these gets a "Case study" button. Paths are added to portfolioUrl.
+  // Projects in extra-projects.json use their own "caseStudy" field instead.
+  caseStudies: {
+    "trafficflow": "/apps/trafficflow",
+    "research-compass": "/apps/research-compass",
+    "stock-signal": "/apps/stock-signal",
+    "movie-recommender": "/apps/movie-recommender",
+    "weather-brief": "/apps/weather-brief",
+    "brand-monitor": "/apps/brand-monitor",
+    "security-watch": "/apps/security-watch",
+    "brain-games-arcade": "/apps/brain-games-arcade",
+    "business-card-scanner": "/apps/business-card-scanner",
+    "driver-drowsiness-alert": "/apps/driver-drowsiness-alert",
+    "face-attendance": "/apps/face-attendance",
+    "gesture-kiosk": "/apps/gesture-kiosk",
+    "safe-entry-checkpoint": "/apps/safe-entry-checkpoint",
+    "smart-crosswalk-monitor": "/apps/smart-crosswalk-monitor",
+    "voice-helper": "/apps/voice-helper",
+    "lifemap-ai": "/apps/lifemap-ai",
+    "shopaccess-ai": "/projects/shopaccess-ai",
+    "support-triangle-agent": "/projects/triage360",
+    "streetwise-offer-ai": "/projects/streetwise"
+  },
+
   // Repos that never appear on the site (the profile README repo is always hidden).
   // You can also hide a repo by adding the topic "hide-from-showcase" to it on GitHub.
   exclude: ["frank-ncube-portfolio", "project-hub", "Knarf24.github.io"],

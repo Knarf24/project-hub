@@ -1,5 +1,5 @@
 {
-  "_help": "Projects that are NOT GitHub repos (built/hosted on other platforms). Add one block per project. Only title and demo are required.",
+  "_help": "Projects that are NOT GitHub repos (built/hosted on other platforms). Add one block per project. Only title and demo are required. Optional \"caseStudy\": a portfolio path such as \"/apps/my-app\" adds a Case study button.",
   "projects": [
     {
       "title": "Example Project (delete me)",
@@ -34,7 +34,8 @@
       ],
       "image": "images/etenmall.webp",
       "added": "2026-11-29",
-      "featured": false
+      "featured": false,
+      "caseStudy": "/projects/etenmall"
     },
     {
       "title": "LifeMap AI",
@@ -73,7 +74,8 @@
         }
       ],
       "added": "2026-10-04",
-      "featured": false
+      "featured": false,
+      "caseStudy": "/apps/lifemap-ai"
     }
   ]
 }

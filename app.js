@@ -18,6 +18,7 @@
 
   const titleCase = s => s.replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()).replace(/\bAi\b/g, "AI").replace(/\bApi\b/g, "API");
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const caseUrl = path => (path && cfg.portfolioUrl) ? safeUrl(cfg.portfolioUrl.replace(/\/+$/, "") + "/" + String(path).replace(/^\/+/, "")) : "";
   const safeUrl = u => { if (!u) return ""; const v = /^https?:\/\//i.test(u) ? u : `https://${u}`; try { return new URL(v).href; } catch { return ""; } };
 
   function categorise(repo, ov) {
@@ -46,6 +47,7 @@
           description: ov.description || r.description || "No description yet.",
           demo: safeUrl(ov.demo || r.homepage),
           code: r.html_url,
+          caseStudy: caseUrl(ov.caseStudy || (cfg.caseStudies || {})[r.name]),
           image: ov.image || `https://opengraph.githubassets.com/1/${r.owner?.login || user}/${r.name}`,
           topics, language: r.language, stars: r.stargazers_count || 0,
           featured: (r.topics || []).includes("featured") || !!ov.featured,
@@ -61,6 +63,7 @@
       description: x.description || "No description yet.",
       // comingSoon: the demo exists but isn't public yet — shown, never linked.
       demo: x.comingSoon ? "" : safeUrl(x.demo), code: safeUrl(x.code), comingSoon: !!x.comingSoon,
+      caseStudy: caseUrl(x.caseStudy),
       image: x.image || "", topics: x.topics || [], language: x.language || null, stars: 0,
       featured: !!x.featured, pushed: x.added || null, created: x.added || null,
       platform: x.platform || "", event: x.event || "", team: x.team || "",
@@ -125,6 +128,7 @@
         <div class="meta">${p.language ? `<span><span class="dot" style="background:${LANG_COLORS[p.language] || "#999"}"></span>${esc(p.language)}</span>` : ""}${p.stars ? `<span>★ ${p.stars}</span>` : ""}${ago ? `<span>Updated ${esc(ago)}</span>` : ""}</div>
         <div class="actions">
           ${p.demo ? `<a class="btn primary" href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo ↗</a>` : p.comingSoon ? `<span class="btn disabled" aria-disabled="true">Demo coming soon</span>` : `<span class="btn disabled" title="Add a website URL to this repo on GitHub to show a demo link">No demo yet</span>`}
+          ${p.caseStudy ? `<a class="btn ghost" href="${esc(p.caseStudy)}" target="_blank" rel="noopener" aria-label="Case study: ${esc(p.title)}">Case study</a>` : ""}
           ${p.code ? `<a class="btn ghost" href="${esc(p.code)}" target="_blank" rel="noopener">Code</a>` : ""}
           ${p.photos && p.photos.length ? `<button type="button" class="btn ghost" data-photos="${esc(p.title)}">Photos (${p.photos.length})</button>` : ""}
         </div>
