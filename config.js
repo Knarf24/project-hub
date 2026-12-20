@@ -26,6 +26,7 @@ window.SHOWCASE_CONFIG = {
     "smart-crosswalk-monitor": "/apps/smart-crosswalk-monitor",
     "voice-helper": "/apps/voice-helper",
     "lifemap-ai": "/apps/lifemap-ai",
+    "ship-log": "/apps/ship-log",
     "shopaccess-ai": "/projects/shopaccess-ai",
     "support-triangle-agent": "/projects/triage360",
     "streetwise-offer-ai": "/projects/streetwise"
