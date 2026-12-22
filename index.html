@@ -5,54 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project Hub</title>
   <meta name="description" content="A directory of every project I've built, with live demos.">
+  <meta name="theme-color" content="#14293a">
+  <link rel="preload" as="image" href="images/treehouse/inside.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="hero">
-    <nav class="nav">
-      <a class="brand" href="./"><span class="logo">◆</span> <span id="brand-name">Project Hub</span></a>
-      <div class="nav-links">
+  <!-- The painted treehouse behind the page. It moves to the floor being read. -->
+  <div class="stage" aria-hidden="true">
+    <div class="forest"></div>
+    <img id="tree" class="tree" src="images/treehouse/inside.webp" alt="" width="1500" height="3000">
+  </div>
+
+  <nav class="lift" id="lift" aria-label="Floors of the treehouse"></nav>
+
+  <div class="page">
+    <header id="top" class="hero" data-floor="0.115">
+      <div class="nav">
+        <a id="train-link" class="nav-train" href="#" hidden>← Back to the train</a>
         <a id="portfolio-link" href="#" target="_blank" rel="noopener" hidden>Portfolio</a>
         <a id="github-link" href="#" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </nav>
-    <div class="hero-inner">
       <h1 id="site-title">Project Hub</h1>
-      <p id="tagline" class="tagline"></p>
-      <div class="search-wrap">
-        <input id="search" type="search" placeholder="Search projects, tech, topics…" autocomplete="off" aria-label="Search projects">
+      <div class="panel">
+        <p id="tagline" class="tagline"></p>
+        <input id="search" type="search" placeholder="Search the shelves" autocomplete="off" aria-label="Search projects">
+        <p id="stats" class="stats" role="status"></p>
+        <div id="filters" class="filters" role="toolbar" aria-label="Filter by category"></div>
+        <div class="toolbar">
+          <label class="toggle"><input id="demo-only" type="checkbox"> Only show projects with a live demo</label>
+          <select id="sort" aria-label="Sort projects">
+            <option value="recent">Recently updated</option>
+            <option value="newest">Newest first</option>
+            <option value="name">A to Z</option>
+            <option value="stars">Most stars</option>
+          </select>
+        </div>
       </div>
-      <p id="stats" class="stats"></p>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    <div id="filters" class="filters" role="toolbar" aria-label="Filter by category"></div>
-    <div class="toolbar">
-      <label class="toggle"><input id="demo-only" type="checkbox"> Only show projects with a live demo</label>
-      <select id="sort" aria-label="Sort projects">
-        <option value="recent">Recently updated</option>
-        <option value="newest">Newest first</option>
-        <option value="name">A to Z</option>
-        <option value="stars">Most stars</option>
-      </select>
-    </div>
-    <section id="grid" class="grid" aria-live="polite"></section>
-    <p id="empty" class="empty" hidden>No projects match that search.</p>
-  </main>
+    <main id="grid"></main>
+    <p id="empty" class="panel empty" hidden>No projects match that search. Try another word, or choose All.</p>
+
+    <footer id="door" class="door" data-floor="0.86">
+      <div class="panel">
+        <h2>The front door</h2>
+        <p>The train is waiting to take you back to the rest of my portfolio.</p>
+        <a id="train-link-door" class="btn primary" href="#" hidden>Back on the train</a>
+        <p class="updated">These shelves restock themselves from <a id="footer-gh" href="#" target="_blank" rel="noopener">GitHub</a>. <span id="updated"></span></p>
+      </div>
+      <div class="platform" aria-hidden="true"><img id="train" src="images/treehouse/train.webp" alt="" width="1900" height="311" loading="lazy"></div>
+    </footer>
+  </div>
 
   <dialog id="gallery" class="gallery" aria-labelledby="gallery-title">
     <div class="gallery-head"><h2 id="gallery-title">Photos</h2><button type="button" id="gallery-close" class="gallery-close" aria-label="Close photos">✕</button></div>
     <div id="gallery-grid" class="gallery-grid"></div>
   </dialog>
 
-  <footer class="footer">
-    <p>This list updates itself from <a id="footer-gh" href="#" target="_blank" rel="noopener">GitHub</a>. <span id="updated"></span></p>
-  </footer>
-
   <script src="config.js"></script>
   <script src="app.js"></script>
+  <script src="treehouse.js"></script>
 </body>
 </html>
