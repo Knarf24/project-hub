@@ -3,75 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project Hub</title>
-  <meta name="description" content="A directory of every project I've built, with live demos.">
-  <meta name="theme-color" content="#1e1915">
-  <link rel="preload" as="image" href="images/treehouse/inside.webp" fetchpriority="high">
+  <title>Project map</title>
+  <meta name="description" content="Every project I've built, as lights on a map of one city at night. Search the list, or pick a district.">
+  <meta name="theme-color" content="#0b1018">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="bar">
+  <header>
     <div class="wrap">
-      <a id="train-link" class="bar-train" href="#" hidden>← Back to the train</a>
-      <nav id="room-nav" class="room-nav" aria-label="Rooms of the treehouse"></nav>
-      <div class="bar-links">
-        <a id="portfolio-link" href="#" target="_blank" rel="noopener" hidden>Portfolio</a>
-        <a id="github-link" href="#" target="_blank" rel="noopener">GitHub</a>
-      </div>
+      <a class="name" href="#" data-portfolio="/classic" aria-label="Frank Ncube">Frank <span>Ncube</span></a>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#" data-portfolio="/classic" aria-label="Portfolio"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"/></svg></i><span class="long">Portfolio</span><span class="short">Home</span></a></li>
+          <li><a href="#" data-portfolio="/classic#work" aria-label="Best work"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.500l6.300-.8z"/></svg></i><span class="long">Best work</span><span class="short">Work</span></a></li>
+          <li><a href="#" data-portfolio="/classic#story" aria-label="My story"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></i><span class="long">My story</span><span class="short">Story</span></a></li>
+          <li><a href="./" aria-current="page" aria-label="Project map"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></i><span class="long">Project map</span><span class="short">Map</span></a></li>
+          <li><a href="#" data-portfolio="/resume" aria-label="Résumé"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></i><span class="long">Résumé</span><span class="short">Résumé</span></a></li>
+        </ul>
+      </nav>
+      <div class="line"><svg class="sketch" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M0 45Q8 20 16 48T34 52T50 44T67 55T84 46T100 50M0 60Q9 85 18 55T35 45T52 60T70 42T86 58T100 46M0 50Q6 62 15 40T33 60T51 50T69 58T85 40T100 55"/></svg></div>
     </div>
   </header>
 
-  <section id="top" class="hero">
-    <div class="wrap">
-      <div class="intro">
-        <h1 id="site-title">Project Hub</h1>
-        <p id="tagline" class="tagline"></p>
-        <input id="search" type="search" placeholder="Search projects" autocomplete="off" aria-label="Search projects">
-        <div id="filters" class="filters" role="toolbar" aria-label="Filter by category"></div>
-        <div class="toolbar">
-          <label class="toggle"><input id="demo-only" type="checkbox"> Only show projects with a live demo</label>
-          <select id="sort" aria-label="Sort projects">
-            <option value="recent">Recently updated</option>
-            <option value="newest">Newest first</option>
-            <option value="name">A to Z</option>
-            <option value="stars">Most stars</option>
-          </select>
-        </div>
-        <p id="stats" class="stats" role="status"></p>
-      </div>
-      <!-- The treehouse doubles as a map: each label goes to that room. -->
-      <div class="tree">
-        <img src="images/treehouse/inside.webp" alt="" width="1500" height="3000">
-        <div id="map"></div>
-      </div>
-    </div>
-  </section>
+  <main class="wrap">
+    <h1 id="site-title">Project map</h1>
+    <p class="intro"><span class="pointer">Every light is a project. Point at one to see its name.</span> Pick a district, or search the list below.</p>
 
-  <main id="grid"></main>
-  <p id="empty" class="wrap empty" hidden>No projects match that search. Try another word, or choose All.</p>
-
-  <footer id="door" class="door">
-    <div class="wrap">
+    <div class="map">
       <div>
-        <h2>The train is waiting</h2>
-        <p>Ride back to the rest of my portfolio.</p>
-        <a id="train-link-door" class="btn" href="#" hidden>Back on the train</a>
+        <img src="images/night/map.webp" srcset="images/night/map-small.webp 1300w, images/night/map.webp 2400w" sizes="(max-width: 760px) 160vw, 1170px" width="2400" height="1355" fetchpriority="high" alt="An illustrated city at night with an observatory, a market, workshops and a campus">
+        <div id="map-marks"></div>
       </div>
-      <p class="updated">These shelves restock themselves from <a id="footer-gh" href="#" target="_blank" rel="noopener">GitHub</a>. <span id="updated"></span></p>
+      <svg class="sketch" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M-.6 .4Q50 -.5 100.5 .6M100.3 -.9Q100.7 50 100.1 100.8M100.9 100.2Q50 100.7 -.5 99.7M.3 100.9Q-.5 50 .4 -.7M.5 -.5Q50 .5 99.6 -.4M99.7 .8Q99.9 50 100.6 99.4M99.5 99.6Q50 99.4 .7 100.5M-.5 99.5Q.4 50 -.4 .6"/></svg>
     </div>
-    <div class="platform" aria-hidden="true"><img id="train" src="images/treehouse/train.webp" alt="" width="1900" height="311" loading="lazy"></div>
+
+    <div id="find" class="find">
+      <input id="search" type="search" placeholder="Search projects" autocomplete="off" aria-label="Search projects">
+      <div id="filters" role="group" aria-label="Districts"></div>
+      <p id="stats" role="status"></p>
+    </div>
+    <ul id="list" class="list"></ul>
+    <p id="empty" hidden>No project matches. Try a shorter word, or choose Everything.</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>This map updates itself from <a id="github" href="#" target="_blank" rel="noopener">GitHub</a>. <span id="updated"></span></p>
+      <p><a href="#" data-portfolio="/classic#contact">Say hello</a></p>
+    </div>
   </footer>
 
-  <dialog id="gallery" class="gallery" aria-labelledby="gallery-title">
-    <div class="gallery-head"><h2 id="gallery-title">Photos</h2><button type="button" id="gallery-close" class="gallery-close" aria-label="Close photos">✕</button></div>
-    <div id="gallery-grid" class="gallery-grid"></div>
+  <dialog id="window" aria-labelledby="window-title">
+    <button type="button" id="window-close" aria-label="Close">×</button>
+    <div id="window-body"></div>
   </dialog>
 
   <script src="config.js"></script>
+  <script src="details.js"></script>
   <script src="app.js"></script>
-  <script src="treehouse.js"></script>
 </body>
 </html>

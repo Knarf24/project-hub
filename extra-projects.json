@@ -6,28 +6,21 @@
       "description": "One or two sentences about what it does.",
       "demo": "https://example.com",
       "code": "",
-      "platform": "Lovable",
-      "categories": [
-        "Web Apps"
-      ],
       "topics": [
         "react"
       ],
       "image": "",
       "added": "2026-11-25",
-      "featured": false,
       "hidden": true
     },
     {
+      "id": "etenmall",
       "title": "EtenMall",
       "status": "In development",
       "description": "An e-commerce platform for businesses in Zimbabwe: each business gets its own online storefront, and merchants manage products, variants, branch stock and orders from a dashboard. In development; online payments are not live yet.",
       "demo": "https://app.etenmall.com/demo",
       "comingSoon": false,
       "code": "",
-      "categories": [
-        "Web Apps"
-      ],
       "topics": [
         "nextjs",
         "supabase",
@@ -35,20 +28,15 @@
       ],
       "image": "images/etenmall.webp",
       "added": "2026-11-29",
-      "featured": false,
       "caseStudy": "/projects/etenmall"
     },
     {
+      "id": "lifemap-ai",
       "title": "LifeMap AI",
       "description": "Team hackathon project from codeLinc 11 (Lincoln Financial, Greensboro NC, October 2026). LifeMap AI helps people understand their potential life insurance needs through a simple conversation: AI mini-lessons on the basics, a guided profile, a needs calculator, and a simulator for life events like a new child, a home or a marriage.",
       "team": "Built by a team at codeLinc 11 (October 3 to 4, 2026). My role: backend developer, connecting the backend to the frontend and integrating the AI. This copy runs on Google Gemini.",
-      "event": "Hackathon · codeLinc 11",
       "demo": "https://lifemap-planner.vercel.app",
       "code": "https://github.com/Knarf24/lifemap-ai",
-      "categories": [
-        "AI & ML",
-        "Web Apps"
-      ],
       "topics": [
         "hackathon",
         "python",
@@ -75,8 +63,21 @@
         }
       ],
       "added": "2026-10-04",
-      "featured": false,
-      "caseStudy": "/apps/lifemap-ai"
+      "caseStudy": "/apps/lifemap-ai",
+      "district": "built-with-a-team"
+    },
+    {
+      "id": "horizon-desk",
+      "title": "Horizon Desk",
+      "description": "Helps bank staff find customers with idle cash, with a person making credit decisions. Team prototype from SteelHacks XIII, Pittsburgh, with synthetic customer data.",
+      "demo": "",
+      "code": "https://devpost.com/software/nexa-j9g8ys",
+      "topics": [
+        "hackathon"
+      ],
+      "image": "images/horizon-desk.webp",
+      "district": "built-with-a-team",
+      "caseStudy": "/projects/horizon-desk"
     }
   ]
 }
