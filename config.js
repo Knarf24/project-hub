@@ -27,6 +27,7 @@ window.SHOWCASE_CONFIG = {
     "voice-helper": "/apps/voice-helper",
     "lifemap-ai": "/apps/lifemap-ai",
     "ship-log": "/apps/ship-log",
+    "potluck": "/apps/potluck",
     "shopaccess-ai": "/projects/shopaccess-ai",
     "support-triangle-agent": "/projects/triage360",
     "streetwise-offer-ai": "/projects/streetwise"
