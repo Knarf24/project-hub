@@ -1,66 +1,49 @@
-// The painted treehouse: moves the picture to the floor being read, runs the
-// lift (the floor menu) and brings the train in at the front door.
+// The way around the treehouse: room links in the top bar and on the painting,
+// the marker for the room being read, and the train at the front door.
 (() => {
-  const tree = document.getElementById("tree");
-  const lift = document.getElementById("lift");
+  const nav = document.getElementById("room-nav");
+  const map = document.getElementById("map");
+  const door = document.getElementById("door");
   const train = document.getElementById("train");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const phone = matchMedia("(max-width: 860px)");
-  const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
-  const smooth = t => t * t * (3 - 2 * t);
-  let floors = [];
+  let rooms = [];
   let queued = false;
-  let shown = -1;
+
+  function link(room) {
+    const a = document.createElement("a");
+    a.href = `#${room.id}`;
+    a.textContent = room.querySelector("h2").textContent;
+    return a;
+  }
 
   function collect() {
-    floors = [...document.querySelectorAll("[data-floor]")];
-    lift.innerHTML = "";
-    floors.forEach(el => {
-      const a = document.createElement("a");
-      a.href = `#${el.id}`;
-      a.textContent = el.id === "top" ? "Top" : el.id === "door" ? "Front door" : el.querySelector("h2").textContent;
-      lift.append(a);
-    });
+    rooms = [...document.querySelectorAll(".room")];
+    nav.replaceChildren(...rooms.map(link));
+    map.replaceChildren(...rooms.map(room => {
+      const a = link(room);
+      a.style.top = `${Number(room.dataset.floor) * 100}%`;
+      return a;
+    }));
     draw();
   }
 
   function draw() {
     queued = false;
-    const vh = innerHeight, vw = innerWidth;
-    // The next floor slides in while its top edge crosses the middle of the screen.
-    let at = floors.length ? Number(floors[0].dataset.floor) : 0, current = 0;
-    floors.forEach((el, i) => {
-      if (!i) return;
-      const top = el.getBoundingClientRect().top;
-      const t = smooth(clamp((vh * 0.85 - top) / (vh * 0.6)));
-      at += (Number(el.dataset.floor) - at) * t;
-      if (top < vh * 0.45) current = i;
-    });
-    if (scrollY + vh >= document.documentElement.scrollHeight - 2) current = floors.length - 1;
-
-    const width = phone.matches ? Math.max(vw * 1.25, vh * 0.62) : Math.max(vw * 0.62, vh * 0.72);
-    const height = width * 2;
-    const x = phone.matches ? vw / 2 - width * 0.46 : vw * 0.76 - width * 0.46;
-    const y = clamp(vh * 0.5 - at * height, vh - height, 0);
-    tree.style.width = `${width}px`;
-    tree.style.height = `${height}px`;
-    tree.style.transform = `translate3d(${x}px,${y}px,0)`;
-
-    if (current !== shown || !lift.querySelector("[aria-current]")) {
-      shown = current;
-      [...lift.children].forEach((a, i) => {
-        if (i !== current) return a.removeAttribute("aria-current");
-        a.setAttribute("aria-current", "true");
-        // On a phone the lift is a strip that scrolls sideways.
-        lift.scrollLeft = a.offsetLeft - (lift.clientWidth - a.offsetWidth) / 2;
-      });
+    const line = innerHeight * 0.4;
+    const current = rooms.findLast(room => room.getBoundingClientRect().top < line);
+    const reading = current && door.getBoundingClientRect().top > line ? current.id : "";
+    for (const a of nav.children) {
+      const here = a.hash === `#${reading}`;
+      if (here === a.hasAttribute("aria-current")) continue;
+      a.toggleAttribute("aria-current", here);
+      if (!here) continue;
+      a.setAttribute("aria-current", "true");
+      // On a phone the rooms are a strip that scrolls sideways.
+      nav.scrollLeft = a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
     }
 
-    const door = floors[floors.length - 1];
-    if (door && door.id === "door") {
-      const seen = still.matches ? 1 : clamp((vh - door.getBoundingClientRect().top) / (vh * 0.95));
-      train.style.transform = `translate3d(${(smooth(seen) - 1) * 110}%,0,0)`;
-    }
+    const seen = still.matches ? 1 : Math.min(1, Math.max(0, (innerHeight - door.getBoundingClientRect().top) / door.offsetHeight));
+    train.style.transform = `translate3d(${(seen * seen * (3 - 2 * seen) - 1) * 104 + 4}%,0,0)`;
   }
 
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };

@@ -3,12 +3,12 @@ window.SHOWCASE_CONFIG = {
   githubUser: "Knarf24",
   ownerName: "Frank Ncube",
   siteTitle: "Frank's Project Hub",
-  tagline: "My projects, on the shelves of one treehouse. Pick anything up and try it.",
+  tagline: "My projects, on the shelves of one treehouse. Search for something, or pick a room.",
   portfolioUrl: "https://frank-ncube-portfolio.vercel.app",
   // Where "Back to the train" goes: the treehouse stop on the classic portfolio.
   trainUrl: "https://frank-ncube-portfolio.vercel.app/classic#treehouse",
 
-  // The floors of the treehouse, from the top down. A project goes on the first
+  // The rooms of the treehouse, from the top down. A project goes on the first
   // floor that has one of its topics, so new repos find a shelf by themselves.
   // The floor marked "fallback" takes everything else. To choose a floor by hand,
   // set "room" in overrides below, or in extra-projects.json.

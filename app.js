@@ -12,7 +12,6 @@
     ["Backend & APIs", ["api", "express", "backend", "postgresql", "supabase", "edge-functions"]],
   ];
   const WEB_LANGS = ["TypeScript", "JavaScript", "HTML", "CSS", "Vue", "Svelte", "Astro"];
-  const LANG_COLORS = { TypeScript: "#3178c6", JavaScript: "#f1e05a", Python: "#3572A5", HTML: "#e34c26", CSS: "#563d7c", Java: "#b07219", "C#": "#178600", Go: "#00ADD8", Rust: "#dea584", Dart: "#00B4AB", Kotlin: "#A97BFF", Swift: "#F05138", PHP: "#4F5D95", Vue: "#41b883" };
 
   const state = { projects: [], category: "All", query: "", demoOnly: false, sort: "recent" };
 
@@ -130,24 +129,22 @@
     const picture = p.image
       ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb-fallback',textContent:this.dataset.t}))" data-t="${esc(p.title)}">`
       : `<span class="thumb-fallback">${esc(p.title)}</span>`;
-    const badge = p.comingSoon ? "Coming soon" : p.status || p.event || (p.platform ? `Built on ${p.platform}` : "") || (p.featured ? "Featured" : "");
+    const badge = p.comingSoon ? "Coming soon" : p.status || p.event || (p.platform ? `Built on ${p.platform}` : "");
     return `<article class="card">
       <div class="ledge">
         ${link ? `<a class="frame" href="${esc(link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${picture}</a>` : `<div class="frame" aria-hidden="true">${picture}</div>`}
       </div>
       <div class="plank" aria-hidden="true"></div>
       <div class="card-body">
-        ${badge ? `<p class="badge">${esc(badge)}</p>` : ""}
         <h3>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3>
+        <p class="meta">${badge ? `<b class="badge">${esc(badge)}</b> · ` : ""}${esc([p.categories[0], ago, p.stars ? `★ ${p.stars}` : ""].filter(Boolean).join(" · "))}</p>
         <p class="desc">${esc(p.description)}</p>
         ${p.team ? `<p class="team">${esc(p.team)}</p>` : ""}
-        <div class="tags">${p.categories.map(c => `<span class="tag">${esc(c)}</span>`).join("")}${p.topics.slice(0, 3).map(t => `<span class="tag">#${esc(t)}</span>`).join("")}</div>
-        <div class="meta">${p.language ? `<span><span class="dot" style="background:${LANG_COLORS[p.language] || "#999"}"></span>${esc(p.language)}</span>` : ""}${p.stars ? `<span>★ ${p.stars}</span>` : ""}${ago ? `<span>Updated ${esc(ago)}</span>` : ""}</div>
         <div class="actions">
-          ${p.demo ? `<a class="btn primary" href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo ↗</a>` : p.comingSoon ? `<span class="btn disabled" aria-disabled="true">Demo coming soon</span>` : `<span class="btn disabled" title="Add a website URL to this repo on GitHub to show a demo link">No demo yet</span>`}
-          ${p.caseStudy ? `<a class="btn ghost" href="${esc(p.caseStudy)}" target="_blank" rel="noopener" aria-label="Case study: ${esc(p.title)}">Case study</a>` : ""}
-          ${p.code ? `<a class="btn ghost" href="${esc(p.code)}" target="_blank" rel="noopener">Code</a>` : ""}
-          ${p.photos && p.photos.length ? `<button type="button" class="btn ghost" data-photos="${esc(p.title)}">Photos (${p.photos.length})</button>` : ""}
+          ${p.demo ? `<a class="link main" href="${esc(p.demo)}" target="_blank" rel="noopener" aria-label="Live demo: ${esc(p.title)}">Live demo</a>` : `<span class="link none">${p.comingSoon ? "Demo coming soon" : "No demo yet"}</span>`}
+          ${p.caseStudy ? `<a class="link" href="${esc(p.caseStudy)}" target="_blank" rel="noopener" aria-label="Case study: ${esc(p.title)}">Case study</a>` : ""}
+          ${p.code ? `<a class="link" href="${esc(p.code)}" target="_blank" rel="noopener" aria-label="Code: ${esc(p.title)}">Code</a>` : ""}
+          ${p.photos && p.photos.length ? `<button type="button" class="link" data-photos="${esc(p.title)}">Photos (${p.photos.length})</button>` : ""}
         </div>
       </div>
     </article>`;
@@ -167,15 +164,21 @@
     $("grid").innerHTML = rooms.map(room => {
       const here = list.filter(p => p.room === room.id);
       return here.length ? `<section class="room" id="${esc(room.id)}" data-floor="${Number(room.floor)}" aria-labelledby="${esc(room.id)}-name">
-        <div class="room-sign"><h2 id="${esc(room.id)}-name">${esc(room.name)}</h2><p>${esc(room.about)}</p></div>
-        <div class="shelves">${here.map(card).join("")}</div>
+        <div class="wrap">
+          <div class="room-info">
+            <div class="room-view" style="--floor:${Number(room.floor)}" aria-hidden="true"><img src="images/treehouse/inside.webp" alt="" width="1500" height="3000"></div>
+            <h2 id="${esc(room.id)}-name">${esc(room.name)}</h2>
+            <p>${esc(room.about)}</p>
+          </div>
+          <div class="shelves">${here.map(card).join("")}</div>
+        </div>
       </section>` : "";
     }).join("");
     $("empty").hidden = list.length > 0;
     const demos = state.projects.filter(p => p.demo).length;
     const narrowed = list.length !== state.projects.length;
     $("stats").textContent = narrowed
-      ? `${list.length} of ${state.projects.length} projects on the shelves below`
+      ? `${list.length} of ${state.projects.length} projects below`
       : `${state.projects.length} projects · ${demos} with live demos`;
     document.dispatchEvent(new CustomEvent("shelves:changed"));
   }
@@ -207,6 +210,6 @@
     if (updated) $("updated").textContent = `Last refreshed ${new Date(updated).toLocaleString()}.`;
     render();
   }).catch(err => {
-    $("grid").innerHTML = `<p class="panel loading">Couldn't load projects right now (${esc(err.message)}). Please try again shortly.</p>`;
+    $("grid").innerHTML = `<p class="wrap loading">Couldn't load projects right now (${esc(err.message)}). Please try again shortly.</p>`;
   });
 })();
