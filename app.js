@@ -31,6 +31,15 @@
     return cats.length ? cats : ["Other"];
   }
 
+  const rooms = cfg.rooms && cfg.rooms.length ? cfg.rooms : [{ id: "shelves", name: "Shelves", about: "", floor: 0.5, fallback: true, topics: [] }];
+  const fallbackRoom = rooms.find(room => room.fallback) || rooms[0];
+
+  // Which floor a project's shelf is on: chosen by hand, or by its topics.
+  function roomFor(chosen, topics) {
+    const byHand = rooms.find(room => room.id === chosen);
+    return (byHand || rooms.find(room => (room.topics || []).some(t => (topics || []).includes(t))) || fallbackRoom).id;
+  }
+
   function normalise(repos) {
     const exclude = new Set((cfg.exclude || []).map(s => s.toLowerCase()));
     return repos
@@ -48,7 +57,8 @@
           demo: safeUrl(ov.demo || r.homepage),
           code: r.html_url,
           caseStudy: caseUrl(ov.caseStudy || (cfg.caseStudies || {})[r.name]),
-          image: ov.image || `https://opengraph.githubassets.com/1/${r.owner?.login || user}/${r.name}`,
+          room: roomFor(ov.room, r.topics),
+          image: ov.image || (cfg.images || {})[r.name] || `https://opengraph.githubassets.com/1/${r.owner?.login || user}/${r.name}`,
           topics, language: r.language, stars: r.stargazers_count || 0,
           featured: (r.topics || []).includes("featured") || !!ov.featured,
           pushed: r.pushed_at, created: r.created_at,
@@ -64,9 +74,10 @@
       // comingSoon: the demo exists but isn't public yet — shown, never linked.
       demo: x.comingSoon ? "" : safeUrl(x.demo), code: safeUrl(x.code), comingSoon: !!x.comingSoon,
       caseStudy: caseUrl(x.caseStudy),
+      room: roomFor(x.room, x.topics),
       image: x.image || "", topics: x.topics || [], language: x.language || null, stars: 0,
       featured: !!x.featured, pushed: x.added || null, created: x.added || null,
-      platform: x.platform || "", event: x.event || "", team: x.team || "",
+      platform: x.platform || "", status: x.status || "", event: x.event || "", team: x.team || "",
       photos: (x.photos || []).filter(ph => ph && ph.src && !/^(javascript|data):/i.test(ph.src)),
       categories: x.categories && x.categories.length ? x.categories : ["Other"],
     }));
@@ -116,12 +127,18 @@
   function card(p) {
     const link = p.demo || p.code || "";
     const ago = p.pushed ? new Date(p.pushed).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : "";
+    const picture = p.image
+      ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb-fallback',textContent:this.dataset.t}))" data-t="${esc(p.title)}">`
+      : `<span class="thumb-fallback">${esc(p.title)}</span>`;
+    const badge = p.comingSoon ? "Coming soon" : p.status || p.event || (p.platform ? `Built on ${p.platform}` : "") || (p.featured ? "Featured" : "");
     return `<article class="card">
-      ${link ? `<a class="thumb" href="${esc(link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">` : `<div class="thumb" aria-hidden="true">`}
-        ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb-fallback',textContent:this.dataset.t}))" data-t="${esc(p.title)}">` : `<span class="thumb-fallback">${esc(p.title)}</span>`}${p.featured ? '<span class="badge">Featured</span>' : ""}${p.platform ? `<span class="badge platform">Built on ${esc(p.platform)}</span>` : ""}${p.comingSoon ? '<span class="badge">Coming soon</span>' : ""}${p.event ? `<span class="badge event">${esc(p.event)}</span>` : ""}
-      ${link ? "</a>" : "</div>"}
+      <div class="ledge">
+        ${link ? `<a class="frame" href="${esc(link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${picture}</a>` : `<div class="frame" aria-hidden="true">${picture}</div>`}
+      </div>
+      <div class="plank" aria-hidden="true"></div>
       <div class="card-body">
-        <h2>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h2>
+        ${badge ? `<p class="badge">${esc(badge)}</p>` : ""}
+        <h3>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h3>
         <p class="desc">${esc(p.description)}</p>
         ${p.team ? `<p class="team">${esc(p.team)}</p>` : ""}
         <div class="tags">${p.categories.map(c => `<span class="tag">${esc(c)}</span>`).join("")}${p.topics.slice(0, 3).map(t => `<span class="tag">#${esc(t)}</span>`).join("")}</div>
@@ -147,21 +164,32 @@
   function render() {
     renderFilters();
     const list = visible();
-    $("grid").innerHTML = list.map(card).join("");
+    $("grid").innerHTML = rooms.map(room => {
+      const here = list.filter(p => p.room === room.id);
+      return here.length ? `<section class="room" id="${esc(room.id)}" data-floor="${Number(room.floor)}" aria-labelledby="${esc(room.id)}-name">
+        <div class="room-sign"><h2 id="${esc(room.id)}-name">${esc(room.name)}</h2><p>${esc(room.about)}</p></div>
+        <div class="shelves">${here.map(card).join("")}</div>
+      </section>` : "";
+    }).join("");
     $("empty").hidden = list.length > 0;
     const demos = state.projects.filter(p => p.demo).length;
-    $("stats").textContent = `${state.projects.length} projects · ${demos} with live demos`;
+    const narrowed = list.length !== state.projects.length;
+    $("stats").textContent = narrowed
+      ? `${list.length} of ${state.projects.length} projects on the shelves below`
+      : `${state.projects.length} projects · ${demos} with live demos`;
+    document.dispatchEvent(new CustomEvent("shelves:changed"));
   }
 
   function setup() {
     document.title = cfg.siteTitle || "Project Hub";
     $("site-title").textContent = cfg.siteTitle || "Project Hub";
-    $("brand-name").textContent = cfg.ownerName || user;
     $("tagline").textContent = cfg.tagline || "";
     const gh = `https://github.com/${user}`;
     $("github-link").href = gh; $("footer-gh").href = gh;
     if (cfg.portfolioUrl) { $("portfolio-link").href = cfg.portfolioUrl; $("portfolio-link").hidden = false; }
-    $("grid").innerHTML = Array(6).fill('<div class="skeleton"></div>').join("");
+    const train = safeUrl(cfg.trainUrl || cfg.portfolioUrl);
+    if (train) ["train-link", "train-link-door"].forEach(id => { $(id).href = train; $(id).hidden = false; });
+    $("grid").innerHTML = `<div class="shelves">${Array(6).fill('<div class="skeleton"></div>').join("")}</div>`;
 
     $("filters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { state.category = b.dataset.cat; render(); } });
     $("search").addEventListener("input", e => { state.query = e.target.value; render(); });
@@ -179,6 +207,6 @@
     if (updated) $("updated").textContent = `Last refreshed ${new Date(updated).toLocaleString()}.`;
     render();
   }).catch(err => {
-    $("grid").innerHTML = `<p class="loading">Couldn't load projects right now (${esc(err.message)}). Please try again shortly.</p>`;
+    $("grid").innerHTML = `<p class="panel loading">Couldn't load projects right now (${esc(err.message)}). Please try again shortly.</p>`;
   });
 })();
